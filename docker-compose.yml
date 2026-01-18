@@ -1,0 +1,58 @@
+services:
+  # GitHub MCP Server (Node.js based) - Currently commented out as the official server uses stdio
+  # For demonstration, we'll use GitHub REST API directly with fallback
+  # github-mcp-server:
+  #   image: node:20-alpine
+  #   container_name: github-mcp-server
+  #   working_dir: /app
+  #   command: >
+  #     sh -c "npm install -g @modelcontextprotocol/server-github && 
+  #            npx @modelcontextprotocol/server-github"
+  #   environment:
+  #     - GITHUB_TOKEN=${GITHUB_TOKEN}
+  #   ports:
+  #     - "3000:3000"
+  #   networks:
+  #     - mcp-network
+
+  # Backend API (FastAPI)
+  # backend:
+  #   build:
+  #     context: .
+  #     dockerfile: Dockerfile.backend
+  #   container_name: mcp-backend
+  #   environment:
+  #     - GITHUB_TOKEN=${GITHUB_TOKEN}
+  #     - MCP_SERVER_URL=http://github-mcp-server:3000
+  #     - BACKEND_PORT=8000
+  #   ports:
+  #     - "8000:8000"
+  #   depends_on:
+  #     - github-mcp-server
+  #   networks:
+  #     - mcp-network
+  #   volumes:
+  #     - .:/app
+  #   command: mcp-backend
+
+  # Frontend (Streamlit)
+  # frontend:
+  #   build:
+  #     context: .
+  #     dockerfile: Dockerfile.frontend
+  #   container_name: mcp-frontend
+  #   environment:
+  #     - BACKEND_URL=http://backend:8000
+  #   ports:
+  #     - "8501:8501"
+  #   depends_on:
+  #     - backend
+  #   networks:
+  #     - mcp-network
+  #   volumes:
+  #     - .:/app
+  #   command: streamlit run src/mcp_pr_manager/frontend/app.py --server.port 8501 --server.address 0.0.0.0
+
+networks:
+  mcp-network:
+    driver: bridge

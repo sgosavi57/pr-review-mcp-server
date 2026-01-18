@@ -1,0 +1,84 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pr-review-mcp-server"
+version = "0.1.0"
+description = "Python project for Automated PR Management via MCP"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Your Name" }]
+keywords = ["mcp", "github", "pull-request", "automation"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: OS Independent",
+]
+
+# Runtime deps for the MCP demo:
+# - httpx: GitHub REST API fallback
+# - python-dotenv: .env loading  
+# - tomli-w: write TOML config
+# - fastapi + uvicorn: backend API service
+# - streamlit: frontend UI
+# - mcp: MCP client SDK for connecting to GitHub MCP server
+# - openai/anthropic: LLM integration for expert agents
+# - requests: additional HTTP client capabilities
+# - pydantic: data validation and serialization
+dependencies = [
+  "httpx>=0.27",
+  "python-dotenv>=1.0",
+  "tomli-w>=1.0",
+  "fastapi>=0.115",
+  "uvicorn[standard]>=0.30",
+  "streamlit>=1.39",
+  "mcp>=1.0",
+  "openai>=1.0.0",
+  "anthropic>=0.18.0",
+  "requests>=2.31.0",
+  "pydantic>=2.0",
+  "aiohttp>=3.8.0",
+  "plotly>=5.0.0",
+  "pandas>=2.0.0",
+  "markdown>=3.5.0",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.0",
+  "respx>=0.21",
+  "ruff>=0.5",
+  "black>=24.0",
+  "mypy>=1.5.0",
+  "pre-commit>=3.0.0",
+  "pytest-asyncio>=0.21.0",
+]
+
+[project.scripts]
+mcp-backend = "mcp_pr_manager.backend.main:run"
+mcp-frontend = "mcp_pr_manager.frontend.app:run"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+mcp_pr_manager = ["instruction_templates/*.md"]
+
+[tool.pytest.ini_options]
+addopts = "-q"
+testpaths = ["tests"]
+
+[tool.ruff]
+target-version = "py310"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+
+[tool.black]
+line-length = 100
